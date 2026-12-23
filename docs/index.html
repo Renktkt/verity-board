@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VerityBoard — fact-check bounties on GenLayer</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:880px;margin:2rem auto;padding:0 1rem;background:#0b0f17;color:#e8edf5}
+.card{background:#141b29;border:1px solid #26324a;border-radius:12px;padding:1rem;margin:1rem 0}
+input,textarea,select,button{width:100%;margin:.35rem 0;padding:.6rem;border-radius:8px;border:1px solid #33415e;background:#0f1624;color:#e8edf5;box-sizing:border-box}
+button{background:#4f7cff;border:0;font-weight:600;cursor:pointer}button:disabled{opacity:.5}
+.badge{display:inline-block;padding:.1rem .5rem;border-radius:99px;background:#22304d;font-size:.8rem}
+small{color:#9fb0c9}code{word-break:break-all}
+</style></head><body>
+<h1>VerityBoard</h1>
+<p>Post a claim with a GEN bounty. A fact-checker answers SUPPORTED or REFUTED
+with evidence. GenLayer validators render the evidence and an LLM jury decides
+by consensus whether the checker earned the bounty — payout is automatic.</p>
+<p><small>Contract (Studionet): <code id="addr"></code></small></p>
+<button id="connect">Connect wallet</button><p id="who"></p>
+
+<div class="card"><h2>Post a bounty</h2>
+<input id="claim" placeholder="Claim to verify (10–500 chars)">
+<textarea id="context" placeholder="Context: where you saw it, what would settle it"></textarea>
+<input id="amount" type="number" step="0.1" value="1" placeholder="Bounty (GEN)">
+<input id="days" type="number" value="30" placeholder="Deadline days">
+<button id="create">Lock bounty</button></div>
+
+<div class="card"><h2>Answer a bounty</h2>
+<input id="bid" type="number" placeholder="Bounty ID">
+<select id="verdict"><option>SUPPORTED</option><option>REFUTED</option></select>
+<input id="evidence" placeholder="Evidence URL (https://…)">
+<textarea id="explanation" placeholder="Why the evidence settles the claim"></textarea>
+<button id="check">Submit fact-check</button>
+<button id="resolve">Resolve with jury consensus</button></div>
+
+<h2>Board</h2><button id="refresh">Refresh</button><div id="board"></div>
+<p id="log"></p>
+<script>window.VERITY_CONTRACT="0x8aAa70fB9610135B426eff25885a324e828602fb";</script>
+<script type="module" src="./app.js"></script>
+</body></html>
